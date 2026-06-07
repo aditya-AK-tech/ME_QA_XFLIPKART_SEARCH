@@ -24,3 +24,7 @@ gradle-app.setting
 requirements.txt
 .vscode/
 venv/
+
+bin/
+assesment/assets/
+assesment_result.json
