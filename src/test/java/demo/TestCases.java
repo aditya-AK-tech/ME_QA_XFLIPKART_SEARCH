@@ -17,7 +17,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Level;
 
-
 // import io.github.bonigarcia.wdm.WebDriverManager;
 import demo.wrappers.Wrappers;
 import net.bytebuddy.asm.Advice.Enter;
@@ -26,6 +25,7 @@ class Mug {
     String title;
     String imageUrl;
     int reviews;
+
     public Mug(String title, String imageUrl, int reviews) {
         this.title = title;
         this.imageUrl = imageUrl;
@@ -37,8 +37,9 @@ public class TestCases {
     ChromeDriver driver;
 
     /*
-     * TODO: Write your tests here with testng @Test annotation. 
-     * Follow `testCase01` `testCase02`... format or what is provided in instructions
+     * TODO: Write your tests here with testng @Test annotation.
+     * Follow `testCase01` `testCase02`... format or what is provided in
+     * instructions
      */
 
     @Test
@@ -59,7 +60,7 @@ public class TestCases {
         By ratings = By.xpath("//div[@class='MKiFS6']");
         int count = Wrappers.countRatingsLessThanOrEqualToFour(driver, ratings);
         System.out.println("Items with rating <= 4 stars = " + count);
-        System.out.println("End testCase01"); 
+        System.out.println("End testCase01");
     }
 
     @Test
@@ -77,7 +78,7 @@ public class TestCases {
         for (WebElement discount : discounts) {
             System.out.println(discount.getText());
         }
-        System.out.println("End testCase02"); 
+        System.out.println("End testCase02");
     }
 
     @Test
@@ -90,18 +91,19 @@ public class TestCases {
         searchBox.sendKeys("Coffee Mug");
         searchBox.sendKeys(Keys.ENTER);
         Thread.sleep(5000);
-        WebElement filterButton = driver.findElement(By.xpath("//div[contains(text(),'4') and contains(text(),'above')]"));
+        WebElement filterButton = driver
+                .findElement(By.xpath("//div[contains(text(),'4') and contains(text(),'above')]"));
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", filterButton);
         Thread.sleep(2000);
         ((JavascriptExecutor) driver).executeScript("arguments[0].click();", filterButton);
         Thread.sleep(5000);
-        List <WebElement> reviewCounts = driver.findElements(By.xpath("//span[contains(@class,'PvbNMB')]"));
+        List<WebElement> reviewCounts = driver.findElements(By.xpath("//span[contains(@class,'PvbNMB')]"));
         System.out.println("Review counts found = " + reviewCounts.size());
-        List <WebElement> titles = driver.findElements(By.xpath("//a[contains(@class,'pIpigb')]"));
+        List<WebElement> titles = driver.findElements(By.xpath("//a[contains(@class,'pIpigb')]"));
         System.out.println("Titles found = " + titles.size());
-        List <WebElement> images = driver.findElements(By.xpath("//img[contains(@class,'UCc1lI')]"));
+        List<WebElement> images = driver.findElements(By.xpath("//img[contains(@class,'UCc1lI')]"));
         System.out.println("Images found = " + images.size());
-        List <Mug> mugs = new ArrayList<>();
+        List<Mug> mugs = new ArrayList<>();
         for (int i = 0; i < reviewCounts.size(); i++) {
             String reviewText = reviewCounts.get(i).getText();
             reviewText = reviewText.replace("(", "").replace(")", "").replace(",", "");
@@ -122,13 +124,12 @@ public class TestCases {
         System.out.println("End testCase03");
     }
 
-     
     /*
-     * Do not change the provided methods unless necessary, they will help in automation and assessment
+     * Do not change the provided methods unless necessary, they will help in
+     * automation and assessment
      */
     @BeforeTest
-    public void startBrowser()
-    {
+    public void startBrowser() {
         System.setProperty("java.util.logging.config.file", "logging.properties");
 
         // NOT NEEDED FOR SELENIUM MANAGER
@@ -142,7 +143,7 @@ public class TestCases {
         options.setCapability("goog:loggingPrefs", logs);
         options.addArguments("--remote-allow-origins=*");
 
-        System.setProperty(ChromeDriverService.CHROME_DRIVER_LOG_PROPERTY, "build/chromedriver.log"); 
+        System.setProperty(ChromeDriverService.CHROME_DRIVER_LOG_PROPERTY, "build/chromedriver.log");
 
         driver = new ChromeDriver(options);
 
@@ -150,8 +151,7 @@ public class TestCases {
     }
 
     @AfterTest
-    public void endTest()
-    {
+    public void endTest() {
         driver.close();
         driver.quit();
 
